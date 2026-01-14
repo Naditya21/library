@@ -1,17 +1,33 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const pool = require("./db");
+const authRoutes = require("./routes/auth");
+const authMiddleware = require("./middleware/authMiddleware"); 
+
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
+app.use("/auth", authRoutes);
 // =====================
 // TEST SERVER
 // =====================
 app.get("/", (req, res) => {
   res.send("Backend jalan 🚀");
+});
+
+// =====================
+// AUTH CHECK
+// =====================
+app.get("/me", authMiddleware, async (req, res) => {
+  const result = await pool.query(
+    "SELECT id, name, email FROM users WHERE id=$1",
+    [req.user.id]
+  );
+  res.json(result.rows[0]);
 });
 
 // =====================
@@ -55,6 +71,6 @@ app.delete("/books/:id", async (req, res) => {
 // =====================
 // RUN SERVER
 // =====================
-app.listen(5000, () => {
-  console.log("Server running on port 5000");
+app.listen(process.env.PORT || 5000, () => {
+  console.log("Server running on port", process.env.PORT || 5000);
 });

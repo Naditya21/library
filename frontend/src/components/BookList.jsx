@@ -6,99 +6,146 @@ export default function BookList({
   onChange,
   onSave,
   onCancel,
-  onDelete
+  onDelete,
 }) {
   return (
-    <table border="1" cellPadding="8" style={{ marginTop: "20px", width: "100%" }}>
-      <thead>
-        <tr>
-          <th>No</th>
-          <th>Judul</th>
-          <th>Penulis</th>
-          <th>Stok</th>
-          <th>Aksi</th>
-        </tr>
-      </thead>
+    <div className="listWrap">
+      {/* Header kecil */}
+      <div className="listHeader">
+        <div>
+          <div className="badge listBadge">Daftar Buku</div>
+          <div className="listMeta">
+            Total: <b>{books.length}</b> buku
+          </div>
+        </div>
+      </div>
 
-      <tbody>
-        {books.map((book, index) => (
-          <tr key={book.id}>
-            <td>{index + 1}</td>
+      <div className="tableWrap">
+        <table className="table">
+          <thead>
+            <tr>
+              <th style={{ width: 60 }}>No</th>
+              <th>Judul</th>
+              <th>Penulis</th>
+              <th style={{ width: 120 }}>Stok</th>
+              <th style={{ width: 240, textAlign: "right" }}>Aksi</th>
+            </tr>
+          </thead>
 
-            {/* JUDUL */}
-            <td>
-              {editId === book.id ? (
-                <input
-                  type="text"
-                  name="judul"
-                  value={editData.judul}
-                  onChange={onChange}
-                />
-              ) : (
-                book.judul
-              )}
-            </td>
+          <tbody>
+            {books.map((b, idx) => {
+              const isEdit = editId === b.id;
 
-            {/* PENULIS */}
-            <td>
-              {editId === book.id ? (
-                <input
-                  type="text"
-                  name="penulis"
-                  value={editData.penulis}
-                  onChange={onChange}
-                />
-              ) : (
-                book.penulis
-              )}
-            </td>
+              return (
+                <tr key={b.id} className="row">
+                  {/* No */}
+                  <td className="cell muted">{idx + 1}</td>
 
-            {/* STOK */}
-            <td>
-              {editId === book.id ? (
-                <input
-                  type="number"
-                  name="stok"
-                  value={editData.stok}
-                  onChange={onChange}
-                />
-              ) : (
-                book.stok
-              )}
-            </td>
+                  {/* Judul */}
+                  <td className="cell">
+                    {isEdit ? (
+                      <input
+                        className="input input-sm"
+                        name="judul"
+                        value={editData.judul}
+                        onChange={onChange}
+                      />
+                    ) : (
+                      <div className="titleCell">
+                        <div className="titleText">{b.judul}</div>
+                        <div className="subText">ID: {b.id}</div>
+                      </div>
+                    )}
+                  </td>
 
-            {/* AKSI */}
-            <td>
-              {editId === book.id ? (
-                <>
-                  <button onClick={() => onSave(book.id)}>Simpan</button>
-                  <button onClick={onCancel} style={{ marginLeft: "5px" }}>
-                    Batal
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button onClick={() => onEdit(book)}>Edit</button>
-                  <button
-                    onClick={() => onDelete(book.id)}
-                    style={{ marginLeft: "5px" }}
-                  >
-                    Hapus
-                  </button>
-                </>
-              )}
-            </td>
-          </tr>
-        ))}
+                  {/* Penulis */}
+                  <td className="cell">
+                    {isEdit ? (
+                      <input
+                        className="input input-sm"
+                        name="penulis"
+                        value={editData.penulis}
+                        onChange={onChange}
+                      />
+                    ) : (
+                      <span>{b.penulis}</span>
+                    )}
+                  </td>
+
+                  {/* Stok */}
+                  <td className="cell">
+                    {isEdit ? (
+                      <input
+                        className="input input-sm"
+                        name="stok"
+                        type="number"
+                        value={editData.stok}
+                        onChange={onChange}
+                        style={{ maxWidth: 110 }}
+                      />
+                    ) : (
+                      <span className={`pill ${Number(b.stok) <= 3 ? "pill-danger" : "pill-ok"}`}>
+                        {Number(b.stok) <= 3 ? "Stok menipis" : "Available"} • {b.stok}
+                      </span>
+                    )}
+                  </td>
+
+                  {/* Aksi */}
+                  <td className="cell" style={{ textAlign: "right" }}>
+                    <div className="actions">
+                      {isEdit ? (
+                        <>
+                          <button
+                            className="btn btn-primary btn-sm"
+                            type="button"
+                            onClick={() => onSave(b.id)}
+                          >
+                            Save
+                          </button>
+                          <button
+                            className="btn btn-ghost btn-sm"
+                            type="button"
+                            onClick={onCancel}
+                          >
+                            Cancel
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <button
+                            className="btn btn-primary btn-sm"
+                            type="button"
+                            onClick={() => onEdit(b)}
+                          >
+                            Edit
+                          </button>
+                          <button
+                            className="btn btn-danger btn-sm"
+                            type="button"
+                            onClick={() => onDelete(b.id)}
+                          >
+                            Hapus
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
 
         {books.length === 0 && (
-          <tr>
-            <td colSpan="5" style={{ textAlign: "center" }}>
-              Data buku kosong
-            </td>
-          </tr>
+          <div className="emptyState">
+            <div className="emptyIcon">📚</div>
+            <div className="emptyTitle">Belum ada data buku</div>
+            <div className="emptySub">
+              Tambahkan buku pertama menggunakan form di sebelah kiri.
+            </div>
+          </div>
         )}
-      </tbody>
-    </table>
+      </div>
+    </div>
   );
 }

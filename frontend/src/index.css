@@ -1,93 +1,421 @@
+/* =========================
+   THEME / GLOBAL
+========================= */
+:root {
+  /* Background */
+  --bg: #0b1220;
+
+  /* Glass */
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-2: rgba(255, 255, 255, 0.09);
+  --border: rgba(255, 255, 255, 0.12);
+
+  /* Text (dark card) */
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.62);
+
+  /* Text (light card) */
+  --text-dark: #0f172a;
+  --muted-dark: rgba(15, 23, 42, 0.65);
+
+  /* Accent */
+  --primary: #4f46e5;
+  --primary-2: #7c3aed;
+  --danger: #ef4444;
+  --success: #22c55e;
+
+  /* UI */
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  --radius: 18px;
+}
+
+/* Reset */
 * {
   box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
 }
 
 body {
   margin: 0;
-  padding: 0;
-  background-color: #f4f6f8;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+    Helvetica, Arial;
+  color: var(--text);
+
+  background: radial-gradient(
+        900px 500px at 15% 10%,
+        rgba(124, 58, 237, 0.3),
+        transparent 60%
+      ),
+    radial-gradient(
+        900px 500px at 85% 30%,
+        rgba(79, 70, 229, 0.35),
+        transparent 60%
+      ),
+    radial-gradient(
+        800px 400px at 60% 90%,
+        rgba(34, 197, 94, 0.12),
+        transparent 60%
+      ),
+    var(--bg);
 }
 
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* Layout */
 .container {
-  max-width: 900px;
-  margin: 40px auto;
-  background: white;
-  padding: 25px;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 18px;
 }
 
-h1 {
-  text-align: center;
-  margin-bottom: 20px;
-}
-
-/* ===== FORM ===== */
-form {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-form input {
-  flex: 1;
-  padding: 8px;
-  border-radius: 5px;
-  border: 1px solid #ccc;
-}
-
-form button {
-  padding: 8px 15px;
-  background-color: #0d6efd;
-  color: white;
+.hr {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 14px 0;
   border: none;
-  border-radius: 5px;
+}
+
+/* =========================
+   BASE COMPONENTS
+========================= */
+
+/* Card (light glass card — cocok buat dashboard) */
+.card {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  color: var(--text-dark);
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--muted-dark);
+  font-size: 13px;
+}
+
+/* Typography */
+.title {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 10px 0 0;
+  color: var(--muted-dark);
+  line-height: 1.45;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn {
+  border: none;
+  border-radius: 14px;
+  padding: 12px 14px;
   cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.2s ease;
+  font-weight: 800;
 }
 
-form button:hover {
-  background-color: #0b5ed7;
+.btn:active {
+  transform: scale(0.98);
 }
 
-/* ===== TABLE ===== */
-table {
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  color: white;
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+}
+
+.btn-ghost {
+  color: var(--text-dark);
+  background: rgba(15, 23, 42, 0.04);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.btn-danger {
+  color: white;
+  background: linear-gradient(90deg, #ef4444, #fb7185);
+}
+
+/* small button */
+.btn-sm {
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+/* =========================
+   INPUTS
+========================= */
+.input {
   width: 100%;
-  border-collapse: collapse;
+  padding: 12px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  outline: none;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--text-dark);
 }
 
-th {
-  background-color: #0d6efd;
-  color: white;
-  padding: 10px;
+.input::placeholder {
+  color: rgba(15, 23, 42, 0.45);
 }
 
-td {
-  padding: 8px;
+.input:focus {
+  border-color: rgba(124, 58, 237, 0.45);
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.18);
+}
+
+/* small input */
+.input-sm {
+  padding: 10px 10px;
+  border-radius: 12px;
+}
+
+/* =========================
+   BOOK FORM
+========================= */
+.bookCard {
+  padding: 20px;
+}
+
+.bookHeader {
+  text-align: left;
+  margin-bottom: 14px;
+}
+
+.bookTitle {
+  margin: 12px 0 0;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.bookSubtitle {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted-dark);
+  line-height: 1.45;
+}
+
+.bookForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted-dark);
+}
+
+.bookBtn {
+  margin-top: 4px;
+  width: 100%;
+  border-radius: 14px;
+}
+
+/* =========================
+   BOOK LIST (TABLE)
+========================= */
+.listWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.listHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.listBadge {
+  justify-content: center;
+  font-weight: 800;
+}
+
+.listMeta {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted-dark);
+}
+
+.tableWrap {
+  position: relative;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+  min-width: 760px;
+}
+
+.table thead th {
+  text-align: left;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(15, 23, 42, 0.55);
+  padding: 0 12px;
+}
+
+/* Row card */
+.row {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.14s ease; /* NOTE: no transform (biar sticky aman) */
+}
+
+.row:hover {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.1);
+}
+
+.cell {
+  padding: 14px 12px;
+  vertical-align: middle;
+}
+
+.cell:first-child {
+  border-radius: 16px 0 0 16px;
+}
+
+.cell:last-child {
+  border-radius: 0 16px 16px 0;
+}
+
+.muted {
+  color: rgba(15, 23, 42, 0.55);
+  font-weight: 800;
+}
+
+/* Title cell */
+.titleCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.titleText {
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.subText {
+  font-size: 12px;
+  color: rgba(15, 23, 42, 0.55);
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.actions .btn {
+  min-width: 84px;
   text-align: center;
 }
 
-tr:nth-child(even) {
-  background-color: #f2f2f2;
+/* Stock pill */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
 }
 
-/* ===== BUTTON ===== */
-button {
-  padding: 5px 10px;
-  border-radius: 4px;
-  border: none;
-  cursor: pointer;
+.pill-ok {
+  background: rgba(34, 197, 94, 0.12);
+  color: rgba(20, 83, 45, 0.92);
 }
 
-button:hover {
-  opacity: 0.85;
+.pill-danger {
+  background: rgba(239, 68, 68, 0.12);
+  color: rgba(127, 29, 29, 0.92);
 }
 
-button:nth-child(1) {
-  background-color: #ffc107;
+/* Empty State */
+.emptyState {
+  margin-top: 12px;
+  border-radius: 16px;
+  padding: 22px;
+  border: 1px dashed rgba(15, 23, 42, 0.18);
+  background: rgba(255, 255, 255, 0.55);
+  text-align: center;
 }
 
-button:nth-child(2) {
-  background-color: #dc3545;
-  color: white;
+.emptyIcon {
+  font-size: 22px;
+}
+
+.emptyTitle {
+  margin-top: 8px;
+  font-weight: 900;
+}
+
+.emptySub {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted-dark);
+}
+
+/* =========================
+   AUTH - STICKY SWITCH
+========================= */
+.authFixedSwitch {
+  position: sticky;
+  bottom: 0;
+  margin-top: 14px;
+  padding-top: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
+  backdrop-filter: blur(10px);
 }
